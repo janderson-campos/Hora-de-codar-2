@@ -1,198 +1,220 @@
-programa
-{
-	funcao limparterminal(){
-		cadeia nada
-		
-		escreva("\n","APERTE ENTER PARA CONTINUAR")
-		leia(nada)
-		}
-	
-     funcao inicio()
-     {
-     	//declaração de variavel
-          inteiro num1,num2,num3,num4,num5,num6
-          real rel1, rel2, rel3, rel4, rel5, rel6, soma, media
-          inteiro resultado
-          real n1,n2,n3,n4
-          
-          //atividade 1
-          escreva("Digite dois números:  ")
+programa {
+    // Função para pausar o terminal
+    funcao limparterminal() {
+        cadeia nada
+        escreva("\n","APERTE ENTER PARA CONTINUAR")
+        leia(nada)
+        limpa()
+    }
 
-          //verificação do maior número
-          leia(num1, num2)
-          se (num1 > num2) {
-               resultado = num1
-          }
-          senao {
-               resultado = num2
-          }
-          escreva("o valor maior é: ", resultado)
-          limparterminal()
+    // ATIVIDADE 1: maior entre dois números
+    funcao atividade1() {
+        inteiro a, b, maior
+        escreva("ATIVIDADE 1 - Digite dois números: ")
+        leia(a, b)
+        se (a > b) {
+            maior = a
+        } senao {
+            maior = b
+        }
+        escreva("O maior valor é: ", maior)
+        limparterminal()
+    }
 
-          //atividade 2
-          escreva("Digite um números:  ")
-          leia(num1)
-          limpa()
-        se (num1 > 0)
-            escreva("\n","Seu número é positivo","\n")
-            
-        
-        senao se (num1 < 0) 
-            escreva("\n","Seu número é negativo")
-        senao
-            escreva("\n","Seu número é zero")
-            
-           //atividade 3 
-          escreva("Digite três números:  ")
-          leia(num1,num2,num3)
+    // ATIVIDADE 2: positivo, negativo ou zero
+    funcao atividade2() {
+        inteiro x
+        escreva("ATIVIDADE 2 - Digite um número: ")
+        leia(x)
+        se (x > 0) {
+            escreva("Seu número é positivo")
+        } senao se (x < 0) {
+            escreva("Seu número é negativo")
+        } senao {
+            escreva("Seu número é zero")
+        }
+        limparterminal()
+    }
 
-          se (num1 > num2)
-          resultado = num1
-          senao se (num2 > num3)
-          resultado = num2
-          senao 
-          resultado = num3
-          
-          escreva("O número maior é: ",resultado)
-          limparterminal()
+    // ATIVIDADE 3: maior entre três (assume valores diferentes)
+    funcao atividade3() {
+        inteiro a, b, c, maior
+        escreva("ATIVIDADE 3 - Digite três números (todos diferentes): ")
+        leia(a, b, c)
+        se (a > b e a > c) {
+            maior = a
+        } senao se (b > a e b > c) {
+            maior = b
+        } senao {
+            maior = c
+        }
+        escreva("O maior número é: ", maior)
+        limparterminal()
+    }
 
-          //atividade 4
-           escreva("Digite três números:  ")
-          leia(num1,num2,num3)
+    // ATIVIDADE 4: soma dos dois maiores entre três (assume valores diferentes)
+    funcao atividade4() {
+        inteiro a, b, c
+        real somaDoisMaiores
+        escreva("ATIVIDADE 4 - Digite três números (todos diferentes): ")
+        leia(a, b, c)
+        se (a < b e a < c) {
+            somaDoisMaiores = b + c
+        } senao se (b < a e b < c) {
+            somaDoisMaiores = a + c
+        } senao {
+            somaDoisMaiores = a + b
+        }
+        escreva("A soma dos dois maiores números é: ", somaDoisMaiores)
+        limparterminal()
+    }
 
-          se (num1 < num2 e num1 < num3) 
-            soma = num2 + num3
-        senao se (num2 < num1 e num2 < num3) 
-            soma = num1 + num3
-        senao
-            soma = num1 + num2
-        
+    // ATIVIDADE 5: ler 6 valores, exibir e calcular média
+    funcao atividade5() {
+        inteiro v1, v2, v3, v4, v5, v6
+        real media
+        escreva("ATIVIDADE 5 - Digite 6 valores: ")
+        leia(v1, v2, v3, v4, v5, v6)
+        media = (v1 + v2 + v3 + v4 + v5 + v6) / 6.0
+        escreva("Os valores informados foram: ", v1, ", ", v2, ", ", v3, ", ", v4, ", ", v5, ", ", v6)
+        escreva("A média aritmética desses valores é: ", media)
+        limparterminal()
+    }
 
-          
-          escreva("o soma dos números maiores é: ",soma)
-          limparterminal()
-          
+    // ATIVIDADE 6: receber 4 valores, informar primeiro, último e maior (todos diferentes)
+    funcao atividade6() {
+        inteiro a, b, c, d, maior
+        escreva("ATIVIDADE 6 - Digite 4 valores (todos diferentes): ")
+        leia(a, b, c, d)
+        maior = a
+        se (b > maior) maior = b
+        se (c > maior) maior = c
+        se (d > maior) maior = d
+        escreva("Primeiro número: ", a)
+        escreva("Último número: ", d)
+        escreva("Maior número: ", maior)
+        limparterminal()
+    }
 
-          //atividade 5
-          escreva("Digite 6 valores: ")
-          leia(num1,num2,num3,num4,num5,num6)
+    // ATIVIDADE 7: ler 6 números, somar os inferiores a 72 e exibir todos os valores
+    funcao atividade7() {
+        real r1, r2, r3, r4, r5, r6, soma
+        escreva("ATIVIDADE 7 - Digite 6 números reais: ")
+        leia(r1, r2, r3, r4, r5, r6)
+        soma = 0.0
+        se (r1 < 72) soma = soma + r1
+        se (r2 < 72) soma = soma + r2
+        se (r3 < 72) soma = soma + r3
+        se (r4 < 72) soma = soma + r4
+        se (r5 < 72) soma = soma + r5
+        se (r6 < 72) soma = soma + r6
+        escreva("Os valores informados foram: ", r1, ", ", r2, ", ", r3, ", ", r4, ", ", r5, ", ", r6)
+        escreva("A soma dos valores inferiores a 72 é: ", soma)
+        limparterminal()
+    }
 
-          soma = (num1 + num2 + num3 + num4 + num5 + num6) / 6
+    // ATIVIDADE 8: média de 4 números somente se cada um >0 e <10; se média >5 passou, caso contrário tente novamente
+    funcao atividade8() {
+        real n1, n2, n3, n4, media
+        escreva("ATIVIDADE 8 - Digite 4 valores (cada um maior que 0 e menor que 10): ")
+        leia(n1, n2, n3, n4)
+        se (n1 > 0 e n1 < 10 e n2 > 0 e n2 < 10 e n3 > 0 e n3 < 10 e n4 > 0 e n4 < 10) {
+            media = (n1 + n2 + n3 + n4) / 4.0
+            escreva("A média é: ", media)
+            se (media > 5) {
+                escreva("Você passou no teste")
+            } senao {
+                escreva("Tente novamente")
+            }
+        } senao {
+            escreva("Valores inválidos. Todos devem ser maiores que 0 e menores que 10")
+        }
+        limparterminal()
+    }
 
-          escreva("A média aritmética dos valores ", num1, ",", num2, ",", num3, ",", num4, ",", num5, ",", num6, " é: ", soma)
+    // ATIVIDADE 9: verificar se pode votar este ano (idade >= 16)
+    funcao atividade9() {
+        inteiro anoNascimento, anoAtual, idade
+        escreva("ATIVIDADE 9 - Digite o ano de nascimento: ")
+        leia(anoNascimento)
+        escreva("Digite o ano atual: ")
+        leia(anoAtual)
+        idade = anoAtual - anoNascimento
+        se (idade >= 16) {
+            escreva("Você pode votar este ano.")
+        } senao {
+            escreva("Você não pode votar este ano.")
+        }
+        limparterminal()
+    }
 
-          limparterminal()
-          
-          //atividade 6
-          escreva("Digite os 4 valores: ")
-          leia(num1,num2,num3,num4)
-
-          escreva("O primeiro número é: ",num1,"o ultimo número é: ",num4)
-
-		limparterminal()
-          
-          //atividade 7 
-          escreva("Digite 6 valores: ")
-          leia(rel1, rel2, rel3, rel4, rel5, rel6)
-
-       // Verifica cada número e soma apenas os maiores que 72
-        se (rel1 > 72)
-            soma = soma + rel1
-
-        se (rel2 > 72)
-            soma = soma + rel2
-
-        se (rel3 > 72)
-            soma = soma + rel3
-
-        se (rel4 > 72)
-            soma = soma + rel4
-
-        se (rel5 > 72)
-            soma = soma + rel5
-
-        se (rel6 > 72)
-            soma = soma + rel6
-
-        escreva("Os valores informados foram:")
-        escreva(rel1, ", ", rel2, ", ", rel3, ", ", rel4, ", ", rel5, ", ", rel6)
-
-        escreva("A soma dos valores maiores que 72 é: ", soma)
-
-        //atividade 8
-
-        escreva("digite o 4 valores para fazer a média: ")
-        leia(n1,n2,n3,n4,media)
-
-        se (n1 > 0 e n2 > 0 e n3 > 0 e n4 > 0) se(n1 < 10 e n2 < 10 e n3 < 10 e n4 < 10){ 
-
-        	media = (n1 + n2 + n3 +n4) /5.0
-
-        	enquanto (media <= 5){
-        		escreva("\n","o resultado é: ",media)
-        		escreva("\n","tente novamente")
-        		escreva("\n","digite o 4 valores para fazer a média: ")
-        		leia(n1,n2,n3,n4,media)
-        	
-        	se (media >=5){
-        		escreva("\n","o resultado é: ",media)
-        		escreva("\n","Você passou no teste")
-        	}}}
-
-        	escreva("\n","o resultado é: ",media)
-        	escreva("\n","Você passou no teste")
-
-        	//atividade 9
-        	inteiro anoNascimento, anoAtual, idade
-
-   		escreva("Digite o ano de nascimento: ")
-    		leia(anoNascimento)
-
-    		escreva("Digite o ano atual: ")
-    		leia(anoAtual)
-
-    		idade = anoAtual - anoNascimento
-
-    		se (idade >= 16) 
-    		{
-        		escreva("\n","Você pode votar este ano.")
-    		}
-    			senao
-    			{
-        		escreva("\n","Você não pode votar este ano.")
-    			}
-
-    		//atividade 10
-    		real altura, pesoIdeal
-    		inteiro genero
-
-    escreva("Digite a altura em metros (ex: 1.75): ")
-    leia(altura)
-
-    escreva("Digite o genero ao nascer (1 = feminino, 2 = masculino): ")
-    leia(genero)
-
-    se (genero == 2){
-        pesoIdeal = (72.7 * altura) - 58
-        escreva("\nPeso ideal (masculino): ", pesoIdeal, " kg")
-    }senao{
-        se (genero == 1){
+    // ATIVIDADE 10: calcular peso ideal conforme gênero ao nascer (1 feminino, 2 masculino)
+    funcao atividade10() {
+        real altura, pesoIdeal
+        inteiro genero
+        escreva("ATIVIDADE 10 - Digite a altura em metros (ex: 1.75): ")
+        leia(altura)
+        escreva("Digite o gênero ao nascer (1 = feminino, 2 = masculino): ")
+        leia(genero)
+        se (genero == 2) {
+            pesoIdeal = (72.7 * altura) - 58
+            escreva("Peso ideal (masculino): ", pesoIdeal, " kg")
+        } senao se (genero == 1) {
             pesoIdeal = (62.1 * altura) - 44.7
-            escreva("\n,","nPeso ideal (feminino): ", pesoIdeal, " kg")
-    }senao{
-            escreva("\n","Genero invalido. Use 1 para feminino ou 2 para masculino.")
-	}}
+            escreva("Peso ideal (feminino): ", pesoIdeal, " kg")
+        } senao {
+            escreva("Gênero inválido. Use 1 para feminino ou 2 para masculino")
+        }
+        limparterminal()
+    }
 
+    // ATIVIDADE 11: micro calculadora com opções 1 a 4
+    funcao atividade11() {
+        inteiro opcao
+        real a, b, resultado
+        escreva("ATIVIDADE 11 - CALCULADORA 2000")
+        escreva("Digite dois valores: ")
+        leia(a, b)
+        escreva("1. Adição")
+        escreva("2. Subtração")
+        escreva("3. Divisão")
+        escreva("4. Multiplicação")
+        escreva("Digite a opção (1 a 4): ")
+        leia(opcao)
+        se (opcao == 1) {
+            resultado = a + b
+            escreva("Resultado: ", resultado)
+        } senao se (opcao == 2) {
+            resultado = a - b
+            escreva("Resultado: ", resultado)
+        } senao se (opcao == 3) {
+            se (b == 0) {
+                escreva("Erro: divisão por zero")
+            } senao {
+                resultado = a / b
+                escreva("Resultado: ", resultado)
+            }
+        } senao se (opcao == 4) {
+            resultado = a * b
+            escreva("Resultado: ", resultado)
+        } senao {
+            escreva("Opção inválida. Use apenas 1, 2, 3 ou 4")
+        }
+        limparterminal()
+    }
 
-}}
-/* $$$ Portugol Studio $$$ 
- * 
- * Esta seção do arquivo guarda informações do Portugol Studio.
- * Você pode apagá-la se estiver utilizando outro editor.
- * 
- * @POSICAO-CURSOR = 4585; 
- * @PONTOS-DE-PARADA = ;
- * @SIMBOLOS-INSPECIONADOS = ;
- * @FILTRO-ARVORE-TIPOS-DE-DADO = inteiro, real, logico, cadeia, caracter, vazio;
- * @FILTRO-ARVORE-TIPOS-DE-SIMBOLO = variavel, vetor, matriz;
- */
+    // Função principal chama todas as atividades em sequência
+    funcao inicio() {
+        atividade1()
+        atividade2()
+        atividade3()
+        atividade4()
+        atividade5()
+        atividade6()
+        atividade7()
+        atividade8()
+        atividade9()
+        atividade10()
+        atividade11()
+    }
+}
